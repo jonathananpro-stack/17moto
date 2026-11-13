@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kết nối TikTok – Trạm Đăng Tự Động</title>
+<style>body{font-family:system-ui,sans-serif;max-width:560px;margin:60px auto;padding:0 20px;line-height:1.6;text-align:center}</style>
+</head>
+<body>
+<h1>Đang chuyển kết quả kết nối TikTok về n8n trên máy…</h1>
+<p id="m">Nếu trang không tự chuyển, hãy kiểm tra n8n đang chạy tại localhost:5678.</p>
+<script>
+  // Chuyển mã ủy quyền TikTok về n8n chạy trên máy của chủ kênh để đổi lấy khoá.
+  var q = location.search;
+  if (q.indexOf('code=') > -1 || q.indexOf('error=') > -1) {
+    location.replace('http://localhost:5678/webhook/tiktok-callback' + q);
+  } else {
+    document.getElementById('m').textContent = 'Không có mã ủy quyền trong địa chỉ trang.';
+  }
+</script>
+</body>
+</html>
