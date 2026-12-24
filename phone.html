@@ -61,7 +61,7 @@ button.on{background:#2f7df6;border-color:#2f7df6}
   </div>
   <div id="ctrls">
     <div id="padwrap"><div id="dpad"><span></span><button data-d="f">▲</button><span></span><button data-d="l">◀</button><span></span><button data-d="r">▶</button><span></span><button data-d="b">▼</button><span></span></div><div id="joy" style="display:none"><div id="knob"></div></div></div>
-    <div style="display:flex;flex-direction:column;gap:8px"><button id="mode">Joystick</button><button id="lamp" style="font-size:11px;padding:6px 8px">💡 Đèn</button></div>
+    <div style="display:flex;flex-direction:column;gap:8px"><button id="mode">Joystick</button><button id="lamp" style="font-size:11px;padding:6px 8px">💡 Đèn</button><button id="sky" style="font-size:11px;padding:6px 8px">🌙 Trời</button></div>
     <div id="alt"><button id="aup">▲</button><button id="adn">▼</button><button id="bk">🐕 Sủa</button></div>
   </div>
 </div>
@@ -125,6 +125,7 @@ $('mode').onclick = () => {
 };
 
 let actMsg = null; document.querySelectorAll('#acts button').forEach(b => b.addEventListener('pointerdown', () => { actMsg = {n:b.dataset.a, ts:Date.now()}; }));
+$('sky').addEventListener('pointerdown', () => { actMsg = {n:'night', ts:Date.now()}; });
 $('lamp').addEventListener('pointerdown', () => { actMsg = {n:'light', ts:Date.now()}; });
 let barkTs = 0; $('bk').addEventListener('pointerdown', () => { barkTs = Date.now(); });
 // Gửi lệnh 20 lần/giây (thế giới ảo tự dừng nếu mất lệnh quá 0,5 giây)
