@@ -13,7 +13,7 @@ html,body{margin:0;height:100%;background:#000;color:#fff;font-family:system-ui,
 #osd{position:fixed;left:12px;top:calc(env(safe-area-inset-top,0px) + 32px + 56.25vw + 12px);font:18px/1.6 ui-monospace,monospace;color:#9dff9d;text-shadow:0 0 3px #000;white-space:pre}
 #msg{position:fixed;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 32px + 22vw);text-align:center;font-weight:600;color:#ffd24a;text-shadow:0 0 6px #000;padding:0 20px}
 #bot{position:fixed;left:0;right:0;bottom:0;padding:10px 14px calc(env(safe-area-inset-bottom,0px) + 12px);background:#000}
-#pvs{display:flex;gap:6px;margin-bottom:12px}
+#pvs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
 button{font:inherit;font-size:13px;color:#fff;background:#ffffff26;border:1px solid #ffffff40;border-radius:10px;padding:10px 4px}
 #pvs button{flex:1;padding:10px 2px;font-size:12px}
 button.on{background:#2f7df6;border-color:#2f7df6}
@@ -55,6 +55,8 @@ button.on{background:#2f7df6;border-color:#2f7df6}
     <button data-v="drone">Flycam</button>
     <button data-v="human">Người</button>
     <button data-v="elephant">Voi</button>
+    <button data-v="spider">Nhện</button>
+    <button data-v="hero">Hiệp</button>
   </div>
   <div id="ctrls">
     <div id="padwrap"><div id="dpad"><span></span><button data-d="f">▲</button><span></span><button data-d="l">◀</button><span></span><button data-d="r">▶</button><span></span><button data-d="b">▼</button><span></span></div><div id="joy" style="display:none"><div id="knob"></div></div></div>
@@ -74,10 +76,10 @@ const FIREBASE_CONFIG = {
 };
 const ROOM = new URLSearchParams(location.search).get('room') || 'demo', R = 'sim/' + ROOM;
 const $ = id => document.getElementById(id);
-const VN = {rover:'Robot bánh xe',dog:'Chó robot',boat:'Thuyền',drone:'Flycam',human:'Robot người',elephant:'Voi con'};
+const VN = {rover:'Robot bánh xe',dog:'Chó robot',boat:'Thuyền',drone:'Flycam',human:'Robot người',elephant:'Voi con',spider:'Robot nhện',hero:'Thanh Vân Hiệp'};
 let db = null, online = false, active = 'rover', tel = null, telAt = 0, frames = 0, fps = 0;
 
-function mark(){ document.querySelectorAll('#pvs button').forEach(b => b.classList.toggle('on', b.dataset.v === active)); $('alt').style.display = (active === 'drone' || active === 'dog') ? 'flex' : 'none'; $('aup').style.display = $('adn').style.display = active === 'drone' ? '' : 'none'; $('bk').style.display = active === 'dog' ? '' : 'none'; $('acts').style.display = (active === 'human' || active === 'elephant') ? 'flex' : 'none'; document.querySelectorAll('#acts button').forEach(b => { b.style.display = (b.dataset.for || 'human') === active ? '' : 'none'; }); }
+function mark(){ document.querySelectorAll('#pvs button').forEach(b => b.classList.toggle('on', b.dataset.v === active)); $('alt').style.display = (active === 'drone' || active === 'dog' || active === 'hero') ? 'flex' : 'none'; $('aup').style.display = (active === 'drone' || active === 'hero') ? '' : 'none'; $('adn').style.display = active === 'drone' ? '' : 'none'; $('bk').style.display = active === 'dog' ? '' : 'none'; $('acts').style.display = (active === 'human' || active === 'elephant') ? 'flex' : 'none'; document.querySelectorAll('#acts button').forEach(b => { b.style.display = (b.dataset.for || 'human') === active ? '' : 'none'; }); }
 document.querySelectorAll('#pvs button').forEach(b => b.onclick = () => { active = b.dataset.v; mark(); if (db) db.ref(R+'/active').set(active); });
 
 if (FIREBASE_CONFIG.apiKey.startsWith('DAN_')) {

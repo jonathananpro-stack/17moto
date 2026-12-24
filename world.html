@@ -50,6 +50,7 @@ body.touch #pip{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 62px);right:
 body.touch #chat{display:none;bottom:auto;top:calc(env(safe-area-inset-top,0px) + 62px);left:68px;transform:none;width:calc(100vw - 80px);min-width:0;z-index:7}
 body.touch.chatopen #chat{display:flex}
 body.touch #cap{bottom:calc(env(safe-area-inset-bottom,0px) + 170px);z-index:3}
+@media (max-width:480px){#tdev{left:62px;right:8px;transform:none;gap:4px}#tdev button{flex:1;width:auto;min-width:0;height:42px;padding:0;font-size:18px}}
 @media (max-height:480px){
  #ttools{flex-direction:row}
  #tdev{left:auto;right:10px;transform:none}
@@ -79,6 +80,8 @@ body.touch #cap{bottom:calc(env(safe-area-inset-bottom,0px) + 170px);z-index:3}
     <button id="b-dog">4 Chó robot</button>
     <button id="b-human">5 Người máy</button>
     <button id="b-elephant">6 Voi con</button>
+    <button id="b-spider">7 Nhện robot</button>
+    <button id="b-hero">8 Thanh Vân Hiệp</button>
   </div>
   <div id="st"></div>
   <label>Gió: <span id="wv">4</span> m/s <input id="wind" type="range" min="0" max="15" step="0.5" value="4"></label>
@@ -92,18 +95,19 @@ body.touch #cap{bottom:calc(env(safe-area-inset-bottom,0px) + 170px);z-index:3}
   <div class="row" style="margin-top:8px"><button id="b-live">📺 Chế độ Live (L): TẮT</button><button id="b-livetest">🧪 Thử sự kiện live</button></div>
   <div class="row" style="margin-top:8px"><button id="b-touch">🎮 Cảm ứng: TẮT</button></div>
   <div class="row" style="margin-top:8px"><button id="b-hover" class="on">H Drone tự giữ độ cao: BẬT</button></div>
-  <div id="help">WASD / mũi tên: điều khiển · Space / Shift: lên / xuống (drone) · Voi: U uống nước, Space phun nước · Kéo chuột: xoay camera · Cuộn: zoom · Cảm ứng: vuốt xoay, chụm hai ngón để phóng to/thu nhỏ</div>
+  <div id="help">WASD / mũi tên: điều khiển · Space / Shift: lên / xuống (drone) · Voi: U uống nước, Space phun nước · Thanh Vân Hiệp: Space nhảy, giữ Space để lướt · Kéo chuột: xoay camera · Cuộn: zoom · Cảm ứng: vuốt xoay, chụm hai ngón để phóng to/thu nhỏ</div>
 </div>
 <div id="pip" class="closed"><div id="pipbar"><span id="pipl"></span><button id="pipsz" title="Đổi cỡ">⤢</button><button id="piptog" title="Mở/đóng camera (phím C)">▸</button></div><div id="screen"></div></div>
 <div id="cap"></div>
 <div id="chat"><input id="chin" placeholder="Nói chuyện với robot người… (Enter)" autocomplete="off"><button id="chmic" title="Nói bằng micro">🎤</button><button id="chsend">Gửi</button></div>
 <div id="tui">
-  <div id="tdev"><button data-v="rover" class="on" title="Robot bánh xe">🚙</button><button data-v="dog" title="Chó robot">🐕</button><button data-v="elephant" title="Voi con">🐘</button><button data-v="boat" title="Thuyền">⛵</button><button data-v="drone" title="Flycam">🛸</button><button data-v="human" title="Robot người">🤖</button></div>
+  <div id="tdev"><button data-v="rover" class="on" title="Robot bánh xe">🚙</button><button data-v="dog" title="Chó robot">🐕</button><button data-v="elephant" title="Voi con">🐘</button><button data-v="boat" title="Thuyền">⛵</button><button data-v="drone" title="Flycam">🛸</button><button data-v="human" title="Robot người">🤖</button><button data-v="spider" title="Robot nhện">🕷</button><button data-v="hero" title="Thanh Vân Hiệp">🦸</button></div>
   <div id="ttools"><button id="t-menu" title="Menu">☰</button><button id="t-chat" title="Nói chuyện">💬</button><button id="t-cam" title="Camera điện thoại">📷</button><button id="t-reset" title="Đặt lại góc nhìn">🎯</button></div>
   <div id="tjoy"><div id="tknob"></div></div>
   <div id="tzoom"><button id="z-out" title="Thu nhỏ">−</button><button id="z-in" title="Phóng to">+</button></div>
   <div id="tbtn">
     <button data-vv="drone" id="t-up">▲</button><button data-vv="drone" id="t-dn">▼</button>
+    <button data-vv="hero" id="t-hj" title="Nhảy, giữ để lướt">⬆</button>
     <button data-vv="dog" id="t-bark">🔊</button>
     <button data-vv="elephant" data-act="drink">💧</button><button data-vv="elephant" data-act="spray">💦</button>
     <button data-vv="human" data-act="wave">👋</button><button data-vv="human" data-act="jump">⬆</button><button data-vv="human" data-act="flip">🤸</button><button data-vv="human" data-act="grasp">✋</button><button data-vv="human" data-act="release">⏏</button><button data-vv="human" data-act="tai">☯</button><button data-vv="human" data-act="teach">🎓</button><button data-vv="human" data-act="stop">■</button>
@@ -598,6 +602,72 @@ const HL1=.32, HL2=.32, HHIP=.61, hum = new T.Group(), HJ = {legs:[],arms:[],nec
 }
 scene.add(hum);
 addCam('human',HJ.neck,0,.15,.135,-.05,60);
+// ---- Robot nhện 6 chân: 18 servo (mỗi chân 3 khớp: xoay hông, đùi, cẳng), dáng đi kiềng ba chân ----
+const SPL1=.16, SPL2=.30, SPH=.2, spi=new T.Group(), SPJ=[];
+{
+  const blk=new T.MeshLambertMaterial({color:0x1b1d21}), plate=new T.MeshLambertMaterial({color:0x101114}), metal=new T.MeshLambertMaterial({color:0x9aa0a8});
+  const M=(g,m,x,y,z,par)=>{ const o=new T.Mesh(g,m); o.position.set(x,y,z); (par||spi).add(o); return o; };
+  M(new T.CylinderGeometry(.26,.26,.015,6),plate,0,.03,0).rotation.y=Math.PI/6;
+  M(new T.CylinderGeometry(.24,.24,.015,6),plate,0,-.035,0).rotation.y=Math.PI/6;
+  for (let i=0;i<6;i++){ const a=i/6*6.283+.52; M(new T.CylinderGeometry(.008,.008,.07,6),metal,Math.cos(a)*.17,0,Math.sin(a)*.17); }
+  M(new T.CylinderGeometry(.008,.008,.05,6),metal,-.05,.06,-.04); M(new T.CylinderGeometry(.008,.008,.05,6),metal,.05,.06,.04);
+  M(new T.BoxGeometry(.12,.012,.09),new T.MeshLambertMaterial({color:0x1a3a7a}),0,.086,0);
+  M(new T.BoxGeometry(.03,.02,.02),new T.MeshLambertMaterial({color:0x2f7df6}),.03,.1,-.03);
+  M(new T.BoxGeometry(.02,.008,.02),new T.MeshLambertMaterial({color:0x8f6bd6,emissive:0x40206a}),-.03,.096,.02);
+  for (const [c,x,z] of [[0xd9302a,-.045,0],[0xeeeeee,-.035,0],[0x222222,-.025,0],[0xd9302a,.035,.01],[0xeeeeee,.045,.01]]){
+    const w=new T.Mesh(new T.TorusGeometry(.025,.004,5,12),new T.MeshLambertMaterial({color:c})); w.position.set(x,.11,z); w.rotation.y=Math.PI/2; spi.add(w); }
+  const LA=[45,0,-45,135,180,225].map(d=>d*Math.PI/180), GRP=[0,1,0,1,0,1];
+  LA.forEach((a,i)=>{
+    const root=new T.Group(); root.position.set(Math.cos(a)*.22,0,Math.sin(a)*.22); root.rotation.y=-a; spi.add(root);
+    M(new T.BoxGeometry(.05,.06,.045),blk,.0,-.0,0,root);                                   // servo xoay hông
+    const coxa=new T.Group(); root.add(coxa);
+    const fem=new T.Group(); fem.position.x=.05; coxa.add(fem);
+    M(new T.BoxGeometry(.045,.05,.055),blk,.0,0,0,fem);                                     // servo đùi
+    const fg=new T.BoxGeometry(SPL1,.012,.03); fg.translate(SPL1/2,.0,0); fem.add(new T.Mesh(fg,plate));
+    const tib=new T.Group(); tib.position.x=SPL1; fem.add(tib);
+    M(new T.BoxGeometry(.05,.055,.045),blk,0,0,0,tib);                                       // servo cẳng
+    let px=0,py=0; for (let k=1;k<=6;k++){ const t=k/6, x=SPL2*t, y=.08*Math.sin(Math.PI*t), dx=x-px, dy=y-py, L=Math.hypot(dx,dy);
+      const s=new T.Mesh(new T.BoxGeometry(L+.004,.014,.022*(1.15-t*.5)),plate); s.position.set((px+x)/2,(py+y)/2,0); s.rotation.z=Math.atan2(dy,dx); tib.add(s); px=x; py=y; }
+    SPJ.push({a,coxa,fem,tib,grp:GRP[i],fx:Math.cos(a)*.56,fz:Math.sin(a)*.56});
+  });
+}
+scene.add(spi);
+addCam('spider',spi,0,.13,.2,-.18,70);
+function ikSp(h,dy){
+  const D=Math.min(Math.hypot(h,dy),SPL1+SPL2-.002), ph=Math.atan2(dy,h), cl=v=>Math.max(-1,Math.min(1,v));
+  const al=Math.acos(cl((SPL1*SPL1+D*D-SPL2*SPL2)/(2*SPL1*D))), be=Math.acos(cl((SPL2*SPL2+D*D-SPL1*SPL1)/(2*SPL2*D)));
+  return [ph+al, -(al+be)];
+}
+
+// ---- Thanh Vân Hiệp: siêu anh hùng của dự án (chạy nhanh, nhảy cao, lướt bằng áo choàng) ----
+const hero=new T.Group(), HR={legs:[],arms:[],cape:null,head:null};
+{
+  const suit=new T.MeshLambertMaterial({color:0x0f8b8d}), gold=new T.MeshLambertMaterial({color:0xf2b134,emissive:0x3a2600}), navy=new T.MeshLambertMaterial({color:0x1b2a4a,side:T.DoubleSide}), skin=new T.MeshLambertMaterial({color:0x0c6e70});
+  const M=(g,m,x,y,z,par)=>{ const o=new T.Mesh(g,m); o.position.set(x,y,z); (par||hero).add(o); return o; };
+  const cy=(r0,r1,h)=>{ const g=new T.CylinderGeometry(r0,r1,h,10); g.translate(0,-h/2,0); return g; };
+  M(new T.BoxGeometry(.3,.12,.18),suit,0,.0,0); M(new T.BoxGeometry(.32,.05,.19),gold,0,.07,0);
+  M(new T.CylinderGeometry(.15,.13,.42,10),suit,0,.3,0).scale.z=.65;
+  M(new T.OctahedronGeometry(.06),gold,0,.36,.1).scale.set(1,1.2,.3);
+  M(new T.CylinderGeometry(.045,.05,.07,10),suit,0,.54,0);
+  const head=new T.Group(); head.position.y=.57; hero.add(head); HR.head=head;
+  M(new T.SphereGeometry(.11,18,14),suit,0,.11,0,head).scale.set(.92,1.08,1);
+  M(new T.BoxGeometry(.17,.045,.06),gold,0,.12,.075,head);
+  M(new T.ConeGeometry(.02,.07,8),gold,0,.24,0,head);
+  const cape=new T.Group(); cape.position.set(0,.5,-.1); hero.add(cape); HR.cape=cape;
+  const cg=new T.PlaneGeometry(.4,.82,1,6); cg.translate(0,-.41,0); cape.add(new T.Mesh(cg,navy));
+  for (const s of [1,-1]){
+    const sh=new T.Group(); sh.position.set(s*.2,.48,0); hero.add(sh);
+    M(new T.SphereGeometry(.05,10,8),suit,0,0,0,sh); M(cy(.038,.032,.26),suit,0,0,0,sh);
+    const el=new T.Group(); el.position.y=-.26; sh.add(el); M(cy(.032,.028,.24),skin,0,0,0,el); M(new T.SphereGeometry(.042,10,8),gold,0,-.25,0,el);
+    HR.arms.push({sh,el,s});
+    const hip=new T.Group(); hip.position.set(s*.085,-.04,0); hero.add(hip); M(cy(.055,.045,.42),suit,0,0,0,hip);
+    const kn=new T.Group(); kn.position.y=-.42; hip.add(kn); M(cy(.045,.036,.4),suit,0,0,0,kn);
+    M(new T.BoxGeometry(.09,.16,.16),gold,0,-.36,.025,kn);
+    HR.legs.push({hip,kn,s});
+  }
+}
+scene.add(hero);
+addCam('hero',HR.head,0,.12,.12,-.05,62);
 function ikH(dz,dy){
   const d=Math.min(Math.hypot(dz,dy),HL1+HL2-.003), a=Math.atan2(dz,-dy), cl=v=>Math.max(-1,Math.min(1,v));
   return [a+Math.acos(cl((HL1*HL1+d*d-HL2*HL2)/(2*HL1*d))), a-Math.acos(cl((HL2*HL2+d*d-HL1*HL1)/(2*HL2*d)))];
@@ -609,7 +679,9 @@ const V = {
   boat:{g:boat,x:40,z:0,yaw:Math.PI,v:0,y:0,vy:0},
   dog:{g:dog,x:-14,z:-6,yaw:Math.PI/2,v:0,ph:0},
   human:{g:hum,x:-12,z:-10,yaw:Math.PI/2,v:0,ph:0,hy:0},
-  elephant:{g:ele,x:0,z:-8,yaw:Math.PI/2,v:0,ph:0}
+  elephant:{g:ele,x:0,z:-8,yaw:Math.PI/2,v:0,ph:0},
+  spider:{g:spi,x:-17,z:-3,yaw:Math.PI/2,v:0,ph:0,mv:0},
+  hero:{g:hero,x:-24,z:3,yaw:Math.PI/2,v:0,ph:0,ay:H(-24,3),vy:0,air:false,glide:false,jl:false,land:0,pt:0}
 };
 let cur = 'rover', hover = true;
 
@@ -618,17 +690,17 @@ const keys = {}, K = n => keys[n] ? 1 : 0;
 const $ = id => document.getElementById(id);
 function sel(n){
   cur = n; try{ touchMark(); }catch(_){} camYaw = V[n].yaw; off = 0; NET.state='conn'; NET.tConn=time+1; NET.rx.t=-9; NET.q=[]; NET.tel=null; if(db) db.ref(R+'/active').set(n);
-  for (const k of ['rover','drone','boat','dog','human','elephant']) { $('b-'+k).classList.toggle('on',k===n); }
+  for (const k of ['rover','drone','boat','dog','human','elephant','spider','hero']) { $('b-'+k).classList.toggle('on',k===n); }
 }
 function toggleHover(){ hover=!hover; $('b-hover').classList.toggle('on',hover); $('b-hover').textContent='H Drone tự giữ độ cao: '+(hover?'BẬT':'TẮT'); }
 addEventListener('keydown',e=>{
   const k = e.key==='Shift'?'shift':e.key===' '?'space':e.key.toLowerCase(); keys[k]=1;
-  if(k==='1')sel('rover'); if(k==='2')sel('drone'); if(k==='3')sel('boat'); if(k==='4')sel('dog'); if(k==='5')sel('human'); if(k==='6')sel('elephant'); if(k==='h')toggleHover();
+  if(k==='1')sel('rover'); if(k==='2')sel('drone'); if(k==='3')sel('boat'); if(k==='4')sel('dog'); if(k==='5')sel('human'); if(k==='6')sel('elephant'); if(k==='7')sel('spider'); if(k==='8')sel('hero'); if(k==='h')toggleHover();
   if(cur==='elephant'){ if(k==='u') eleAct('drink'); if(k==='space'&&!e.repeat) eleAct('spray'); }
   if(['space','arrowup','arrowdown','arrowleft','arrowright'].includes(k)) e.preventDefault();
 });
 addEventListener('keyup',e=>{ delete keys[e.key==='Shift'?'shift':e.key===' '?'space':e.key.toLowerCase()]; });
-for (const k of ['rover','drone','boat','dog','human','elephant']) { $('b-'+k).onclick = e => { sel(k); e.target.blur(); }; }
+for (const k of ['rover','drone','boat','dog','human','elephant','spider','hero']) { $('b-'+k).onclick = e => { sel(k); e.target.blur(); }; }
 $('b-hover').onclick = e => { toggleHover(); e.target.blur(); };
 for (const id of ['wind','grav']){ $(id).addEventListener('input',()=>{ $(id==='wind'?'wv':'gv').textContent=$(id).value; }); $(id).addEventListener('pointerup',e=>e.target.blur()); }
 
@@ -642,10 +714,10 @@ const FIREBASE_CONFIG = {
 };
 const FRAME = {w:480,h:270,q:.5,fps:6};   // chất lượng video gửi về điện thoại
 const ROOM = new URLSearchParams(location.search).get('room') || 'demo', R = 'sim/'+ROOM;
-const BAT = {rover:100,dog:100,boat:100,drone:100,human:100,elephant:100};
+const BAT = {rover:100,dog:100,boat:100,drone:100,human:100,elephant:100,spider:100,hero:100};
 const ctl = {f:0,tr:0,u:0}, joy = {x:0,y:0,u:0};
 const NET = {q:[],state:'conn',tConn:1,rx:{f:0,tr:0,u:0,t:-9,ts:0},tel:null};
-const VN = {rover:'Robot bánh xe',dog:'Chó robot',boat:'Thuyền',drone:'Flycam',human:'Robot người',elephant:'Voi con'};
+const VN = {rover:'Robot bánh xe',dog:'Chó robot',boat:'Thuyền',drone:'Flycam',human:'Robot người',elephant:'Voi con',spider:'Robot nhện',hero:'Thanh Vân Hiệp'};
 let db=null, fbOnline=false, phoneOn=false, lastTel=0, lastFrame=0, lastBark=null, lastAct=null;
 try {
   if (!FIREBASE_CONFIG.apiKey.startsWith('DAN_')){
@@ -684,7 +756,7 @@ function audioStart(){
   if (AC){ if (AC.state==='suspended') AC.resume(); return; }
   AC=new (window.AudioContext||window.webkitAudioContext)(); MG=AC.createGain(); MG.connect(AC.destination); setVol();
   NB=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate); { const d=NB.getChannelData(0); for (let i=0;i<d.length;i++) d[i]=Math.random()*2-1; }
-  AE.rover=mkE('sawtooth','sine',700,2500); AE.dog=mkE('square','sawtooth',1200,3000); AE.boat=mkE('sawtooth','square',500,500); AE.drone=mkE('sawtooth','sawtooth',2500,2200); AE.human=mkE('triangle','sawtooth',1800,3500);
+  AE.rover=mkE('sawtooth','sine',700,2500); AE.dog=mkE('square','sawtooth',1200,3000); AE.boat=mkE('sawtooth','square',500,500); AE.drone=mkE('sawtooth','sawtooth',2500,2200); AE.human=mkE('triangle','sawtooth',1800,3500); AE.spider=mkE('square','sawtooth',1500,3500); AE.hero=mkE('triangle','sine',600,1200);
   // suối róc rách: tiếng ào nền + tiếng nước sủi lăn tăn
   stG=AC.createGain(); stG.gain.value=0; stG.connect(MG);
   nsrc(600,'bandpass',.7).connect(stG);
@@ -752,6 +824,8 @@ function audioUpdate(){
       if (k==='rover'){ f1=60+sp*14; f2=240+sp*55; gn=Math.min(.14,.04+.012*sp); ng=.004; lp=700+sp*80; }
       else if (k==='dog'){ const p=.55+.45*Math.sin(A.ph*2); f1=95+sp*12; f2=190+sp*24; gn=Math.min(.12,.025+.02*Math.min(sp,4))*p; ng=.006; lp=1200; }
       else if (k==='boat'){ f1=40+sp*7; f2=80+sp*14; gn=Math.min(.16,.06+.012*sp); ng=.03+.008*sp; lp=450+sp*60; }
+      else if (k==='spider'){ const p=.5+.5*Math.abs(Math.sin(A.ph*2)); f1=170+sp*40; f2=520+sp*80; gn=A.mv>.1?Math.min(.08,.025+.03*sp)*p:.004; ng=.004; lp=1600; }
+      else if (k==='hero'){ const p=Math.pow(Math.abs(Math.sin(A.ph)),8); f1=70; f2=110; gn=A.air?0:Math.min(.1,.08*Math.min(1,sp))*p; ng=A.air?(A.glide?.05:.025):0; lp=A.air?2200:400; }
       else if (k==='human'){ const p=.5+.5*Math.abs(Math.sin(A.ph)); f1=140+sp*20; f2=420+sp*60; gn=Math.min(.1,.02+.015*Math.min(sp,3))*p; ng=.006; lp=1800; }
       else { const air=A.y-H(A.x,A.z)>.4; f1=170+sp*9+A.vy*6; f2=f1*1.012; gn=air?.09:.025; ng=air?.05:.005; lp=2500; }
     }
@@ -1115,6 +1189,56 @@ function step(dt,t){
     o.g.rotation.set(J[17]+(res&&res.rx||0), o.yaw+J[19], J[18], 'YXZ');
     faceUpdate(dt); propsUpdate(dt);
   }
+  { // Robot nhện 6 chân
+    const o=V.spider, a=cur==='spider', fr=a?f:0, tt=a?tr:0;
+    o.v += (fr*1.8 - 1.5*o.v)*dt; const om=tt*1.1; o.yaw += om*dt;
+    const nx=o.x+Math.sin(o.yaw)*o.v*dt, nz=o.z+Math.cos(o.yaw)*o.v*dt;
+    if (H(nx,nz)<-.35 || Math.abs(nx)>110 || Math.abs(nz)>110) o.v*=-.3; else { o.x=nx; o.z=nz; }
+    const act=Math.abs(o.v)>.04||Math.abs(om)>.06, fq=1.3+Math.abs(o.v)*.9, P=1/fq;
+    o.mv += ((act?1:0)-o.mv)*Math.min(1,5*dt);
+    if (act) o.ph += 6.283*fq*dt;
+    const S=Math.max(-.22,Math.min(.22,o.v*P/2)), Tw=Math.max(-.5,Math.min(.5,om*P/2));
+    for (const L of SPJ){
+      const u=((o.ph+L.grp*Math.PI)/6.283%1+1)%1; let k, lift=0;
+      if (u<.5) k=1-4*u; else { const q=(u-.5)*2; k=-1+2*q; lift=.07*o.mv*Math.sin(Math.PI*q); }
+      const sx=L.fz*Tw, sz=S-L.fx*Tw;
+      const fx=L.fx+sx*k/2*o.mv, fz=L.fz+sz*k/2*o.mv;
+      const dx=fx-Math.cos(L.a)*.22, dz=fz-Math.sin(L.a)*.22, lx=dx*Math.cos(L.a)+dz*Math.sin(L.a), lz=-dx*Math.sin(L.a)+dz*Math.cos(L.a);
+      const [t1,t2]=ikSp(Math.hypot(lx,lz)-.05,-SPH+lift);
+      L.coxa.rotation.y=Math.atan2(-lz,lx); L.fem.rotation.z=t1; L.tib.rotation.z=t2;
+    }
+    o.g.position.set(o.x,H(o.x,o.z)+SPH+.01*o.mv*Math.abs(Math.sin(o.ph*2)),o.z);
+    tilt(o.g,H,o.x,o.z,o.yaw,.45,.45);
+  }
+  { // Thanh Vân Hiệp
+    const o=V.hero, a=cur==='hero', fr=a?f:0, tt=a?tr:0, uu=a?u:0, hW=(x,z)=>Math.max(H(x,z),-.45), gr=hW(o.x,o.z);   // rơi xuống hồ thì lội ở mặt nước, không chìm xuống đáy
+    o.v += (fr*7.5 - 1.5*o.v)*dt; o.yaw += tt*2.2*dt;
+    const nx=o.x+Math.sin(o.yaw)*o.v*dt, nz=o.z+Math.cos(o.yaw)*o.v*dt;
+    if ((!o.air && H(nx,nz)<-.4 && H(o.x,o.z)>=-.4) || Math.abs(nx)>110 || Math.abs(nz)>110) o.v*=-.3; else { o.x=nx; o.z=nz; }
+    if (!o.air && uu>.5 && !o.jl){ o.air=true; o.vy=9.5; }
+    o.jl = uu>.5;
+    if (o.air){ o.vy -= g*dt; o.glide = uu>.5 && o.vy<0; if (o.glide) o.vy=Math.max(o.vy,-1.5); o.ay += o.vy*dt;
+      const g2=hW(o.x,o.z); if (o.ay<=g2 && o.vy<0){ o.ay=g2; o.air=false; o.glide=false; o.vy=0; o.land=.25; } }
+    else o.ay=gr;
+    if (o.land>0) o.land-=dt;
+    const sp=Math.min(1,Math.abs(o.v)/5), dir=o.v>=0?1:-1;
+    if (!o.air && Math.abs(o.v)>.15) o.ph += 6.283*(1.1+Math.abs(o.v)*.35)*dt;
+    const lp=(x,y,k)=>x+(y-x)*Math.min(1,k*dt);
+    HR.legs.forEach((L,i)=>{ const s=Math.sin(o.ph+(i?Math.PI:0));
+      let th=-.75*sp*s*dir, kn=Math.max(0,-Math.cos(o.ph+(i?Math.PI:0)))*1.3*sp;
+      if (o.air){ th=o.glide?.25:-.9+.5*i; kn=o.glide?.3:1.3; }
+      if (o.land>0){ th=-.7; kn=1.2; }
+      L.hip.rotation.x=lp(L.hip.rotation.x,th,14); L.kn.rotation.x=lp(L.kn.rotation.x,kn,14); });
+    HR.arms.forEach((A,i)=>{ const s=Math.sin(o.ph+(i?Math.PI:0));
+      let ax=.8*sp*s*dir, az=A.s*.12, el=-(.3+.9*sp);
+      if (o.air){ ax=o.glide?-.2:-2.6; az=o.glide?A.s*1.45:A.s*.2; el=o.glide?0:-.2; }
+      A.sh.rotation.x=lp(A.sh.rotation.x,ax,12); A.sh.rotation.z=lp(A.sh.rotation.z,az,12); A.el.rotation.x=lp(A.el.rotation.x,el,12); });
+    const capeT=(o.glide?.3:.12+.9*sp+(o.air?.6:0))+Math.sin(time*14)*.06*(sp+(o.air?1:0));
+    HR.cape.rotation.x=lp(HR.cape.rotation.x,capeT,10);
+    o.pt=lp(o.pt,o.glide?1.15:.14*sp*dir,6);
+    o.g.position.set(o.x,o.ay+.9-(o.land>0?.18:0)+.03*sp*Math.abs(Math.sin(o.ph)),o.z);
+    o.g.rotation.set(o.pt,o.yaw,0,'YXZ');
+  }
   { // Thuyền
     const b=V.boat, a=cur==='boat';
     b.v += ((a?f:0)*7 - 1.1*b.v)*dt;
@@ -1165,7 +1289,7 @@ function loop(){
   if (hudT>.12){ pipUI();
     hudT=0;
     const sp = cur==='drone' ? Math.hypot(A.vx,A.vz) : A.v;
-    const line = cur==='elephant' ? `Nước trong vòi: ${Math.round(E.tank*100)}% · U: uống · Space: phun` : cur==='drone' ? `Cao so với đất: ${(A.y-H(A.x,A.z)).toFixed(1)} m` : cur==='boat' ? `Độ sâu nước: ${Math.max(0,-H(A.x,A.z)).toFixed(1)} m` : `Cao độ địa hình: ${H(A.x,A.z).toFixed(1)} m`;
+    const line = cur==='elephant' ? `Nước trong vòi: ${Math.round(E.tank*100)}% · U: uống · Space: phun` : cur==='hero' ? `Cao so với đất: ${(A.ay-H(A.x,A.z)).toFixed(1)} m${A.glide?' · đang lướt':''} · Space: nhảy, giữ để lướt` : cur==='drone' ? `Cao so với đất: ${(A.y-H(A.x,A.z)).toFixed(1)} m` : cur==='boat' ? `Độ sâu nước: ${Math.max(0,-H(A.x,A.z)).toFixed(1)} m` : `Cao độ địa hình: ${H(A.x,A.z).toFixed(1)} m`;
     $('st').textContent = `${VN[cur]} · ${Math.abs(sp).toFixed(1)} m/s · ${line} · HDG ${Math.round(((A.yaw*57.296)%360+360)%360)}° · PIN ${Math.round(BAT[cur])}%`;
   }
 }
@@ -1200,7 +1324,7 @@ function setTouch(on){
   jel.addEventListener('pointermove',e=>{ if(jel.hasPointerCapture(e.pointerId)) jset(e); });
   const jend=()=>{ joy.x=joy.y=0; kn.style.transform=''; };
   jel.addEventListener('pointerup',jend); jel.addEventListener('pointercancel',jend);
-  for (const [id,v] of [['t-up',1],['t-dn',-1]]){ const b=$(id); b.addEventListener('pointerdown',e=>{ e.preventDefault(); joy.u=v; }); ['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>{ if(joy.u===v) joy.u=0; })); }
+  for (const [id,v] of [['t-up',1],['t-dn',-1],['t-hj',1]]){ const b=$(id); b.addEventListener('pointerdown',e=>{ e.preventDefault(); joy.u=v; }); ['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>{ if(joy.u===v) joy.u=0; })); }
   $('t-bark').addEventListener('pointerdown',e=>{ e.preventDefault(); audioStart(); bark(2,1); });
   document.querySelectorAll('#tbtn [data-act]').forEach(b=>b.addEventListener('pointerdown',e=>{ e.preventDefault(); doAct(b.dataset.act); }));
   document.addEventListener('gesturestart',e=>e.preventDefault());
@@ -1221,7 +1345,7 @@ scene.traverse(o=>{ if(!o.isMesh) return; const m=o.material;
   if (o.geometry===tg) o.receiveShadow=true;
   else if (m && m.flatShading===true && o.position.length()<200){ o.castShadow=true; o.receiveShadow=true; }
   else if (o.isInstancedMesh && m && m.vertexColors && m.side===T.DoubleSide && !m.map) o.receiveShadow=true; });
-[hum,dog,rover,drone,boat,ele].forEach(g=>g.traverse(m=>{ if(m.isMesh){ m.castShadow=true; m.receiveShadow=true; } }));
+[hum,dog,rover,drone,boat,ele,spi,hero].forEach(g=>g.traverse(m=>{ if(m.isMesh){ m.castShadow=true; m.receiveShadow=true; } }));
 PROPS.forEach(p=>{ p.m.castShadow=true; p.m.receiveShadow=true; });
 const MIST=[];
 { const tex=glowTex([[0,'rgba(255,240,215,.6)'],[1,'rgba(255,240,215,0)']]);
@@ -1279,7 +1403,7 @@ body.live #cap{display:none}
 <div id="lv" aria-live="polite">
   <div class="bx">
     <h2>🎮 Bạn điều khiển robot!</h2>
-    <div class="cm"><span><b>nhảy</b></span><span><b>lộn</b></span><span><b>vẫy</b></span><span><b>thái cực</b></span><span><b>sủa</b></span><span><b>tiến</b> · <b>lùi</b> · <b>trái</b> · <b>phải</b></span><span><b>bay lên</b></span><span><b>gió to</b></span><span><b>uống</b> · <b>phun</b> (voi)</span><span><b>1</b>–<b>6</b> đổi xe</span></div>
+    <div class="cm"><span><b>nhảy</b></span><span><b>lộn</b></span><span><b>vẫy</b></span><span><b>thái cực</b></span><span><b>sủa</b></span><span><b>tiến</b> · <b>lùi</b> · <b>trái</b> · <b>phải</b></span><span><b>bay lên</b></span><span><b>gió to</b></span><span><b>uống</b> · <b>phun</b> (voi)</span><span><b>nhện</b></span><span><b>hiệp</b> · <b>lướt</b></span><span><b>1</b>–<b>8</b> đổi nhân vật</span></div>
     <div class="sm">Gõ vào bình luận là robot làm ngay. Tặng quà: robot nhào lộn và gọi tên bạn.</div>
   </div>
   <div class="bx" id="lv-say" style="display:none"><b>🤖 Robot nói</b><span id="lv-saytxt"></span></div>
@@ -1315,6 +1439,9 @@ const CMDS=[
  [['uong nuoc','uong','khat'],'voi uống nước',()=>{ eleAct('drink'); return 3800; }],
  [['phun nuoc','phun','tam'],'voi phun nước',()=>{ eleAct('spray'); return 4300; }],
  [['6','con voi','voi con','elephant'],'voi con',()=>{ sel('elephant'); return 600; }],
+ [['7','nhen','spider'],'robot nhện',()=>{ sel('spider'); return hold(['w'],2500); }],
+ [['luot','luot gio'],'Thanh Vân Hiệp lướt',()=>{ if(cur!=='hero')sel('hero'); return hold(['space','w'],3200); }],
+ [['8','hiep','thanh van hiep','sieu anh hung','hero'],'Thanh Vân Hiệp',()=>{ sel('hero'); return 600; }],
  [['nhao lon','lon','flip'],'nhào lộn',()=>act('flip')],
  [['nhay','jump'],'nhảy',()=>act('jump')],
  [['vay','vay tay','chao','hello','hi'],'vẫy tay',()=>act('wave')],
@@ -1357,7 +1484,9 @@ setInterval(()=>{
     if (r<.22) enqueue({run:()=>act('wave')});
     else if (r<.4) enqueue({run:()=>{ sel('drone'); return hold(['space','w'],2500); }});
     else if (r<.55) enqueue({run:()=>act('tai')});
-    else if (r<.8) enqueue({run:()=>{ eleAct(E.tank>.3?'spray':'drink'); return 4000; }});
+    else if (r<.65) enqueue({run:()=>{ sel('hero'); return hold(['space','w'],3200); }});
+    else if (r<.73) enqueue({run:()=>{ sel('spider'); return hold(['w','a'],3500); }});
+    else if (r<.88) enqueue({run:()=>{ eleAct(E.tank>.3?'spray':'drink'); return 4000; }});
     else { enqueue({run:()=>{ sel('dog'); audioStart(); bark(2,1); return 900; }}); sayQ('Không ai điều khiển tôi à? Gõ nhảy hoặc lộn vào bình luận đi!'); }
   }
 },250);
