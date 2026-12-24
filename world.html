@@ -1506,7 +1506,7 @@ function setSpot(on,k){ spotOn=on; if (k!==undefined) spotK=k; spotL.visible=on;
   $('b-spot').classList.toggle('on',on); $('b-spot').textContent='💡 Đèn rọi (O): '+(on?'BẬT':'TẮT'); $('spk').value=spotK; $('spv').textContent=spotK.toFixed(1); $('t-spot').style.opacity=on?1:.5;
   try { localStorage.setItem('den',JSON.stringify({on:spotOn,k:spotK})); } catch(e){} }
 function spotUpdate(dt){
-  if (!spotOn) return; const A=V[cur], q=A.g.position, k=spotInit?Math.min(1,6*dt):1; spotInit=true; let px,py,pz,tx,ty,tz;
+  if (!spotOn) return; const A=V[cur], q=A.g.position, k=spotInit?Math.min(1,6*dt):1; spotInit=time>0; let px,py,pz,tx,ty,tz;
   if (cur==='mega'){ const s=Math.sin(A.yaw), c=Math.cos(A.yaw); px=q.x+s*2.3; py=q.y-.55; pz=q.z+c*2.3; tx=q.x+s*7.5; tz=q.z+c*7.5; ty=H(tx,tz); spotL.angle=.62; spotL.intensity=spotK*1.5; }
   else { const a=Math.atan2(cam.position.x-q.x,cam.position.z-q.z)+.65; px=q.x+Math.sin(a)*6.5; pz=q.z+Math.cos(a)*6.5; py=Math.max(q.y+5,H(px,pz)+3.5); tx=q.x; ty=q.y; tz=q.z; spotL.angle=cur==='boat'||cur==='elephant'?.42:.34; spotL.intensity=spotK; }
   if (Math.hypot(px-spotP.x,pz-spotP.z)>25){ spotP.set(px,py,pz); spotT.set(tx,ty,tz); }
