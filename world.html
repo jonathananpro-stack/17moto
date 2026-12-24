@@ -90,20 +90,22 @@ body.touch #cap{bottom:calc(env(safe-area-inset-bottom,0px) + 170px);z-index:3}
   <label>Âm lượng: <span id="vv">70</span>% <input id="vol" type="range" min="0" max="100" step="5" value="70"></label>
   <div class="row" style="margin-top:8px"><button id="b-gfx">Đồ họa: Vừa</button></div>
   <label>Phơi sáng: <span id="ev">1.2</span> <input id="exp" type="range" min="0.6" max="2" step="0.05" value="1.2"></label>
+  <div class="row" style="margin-top:8px"><button id="b-spot">💡 Đèn rọi (O): BẬT</button></div>
+  <label>Độ sáng đèn: <span id="spv">1.8</span> <input id="spk" type="range" min="0" max="3" step="0.1" value="1.8"></label>
   <div class="row" style="margin-top:8px"><button id="b-music">♪ Nhạc: BẬT</button><button id="b-bark">🐕 Sủa (B)</button></div>
   <div class="row" style="margin-top:8px"><button data-act="wave">👋 Vẫy tay</button><button data-act="jump">⬆ Nhảy</button><button data-act="flip">🤸 Nhào lộn</button><button data-act="grasp">✋ Cầm</button><button data-act="release">Thả</button><button data-act="tai">☯ Múa thái cực</button><button data-act="teach">🎓 Dạy thái cực</button><button data-act="stop">■ Dừng</button></div>
   <div class="row" style="margin-top:8px"><button data-act="drink">💧 Voi uống nước (U)</button><button data-act="spray">💦 Voi phun nước (Space)</button><button data-act="stomp">🕷 Nhện khổng lồ giậm chân (G)</button></div>
   <div class="row" style="margin-top:8px"><button id="b-live">📺 Chế độ Live (L): TẮT</button><button id="b-livetest">🧪 Thử sự kiện live</button></div>
   <div class="row" style="margin-top:8px"><button id="b-touch">🎮 Cảm ứng: TẮT</button></div>
   <div class="row" style="margin-top:8px"><button id="b-hover" class="on">H Drone tự giữ độ cao: BẬT</button></div>
-  <div id="help">WASD / mũi tên: điều khiển · Space / Shift: lên / xuống (drone) · Voi: U uống nước, Space phun nước · Thanh Vân Hiệp: Space nhảy, giữ Space để lướt · Nhện khổng lồ: Space / Shift nâng, hạ thân, G giậm chân · Kéo chuột: xoay camera · Cuộn: zoom · Cảm ứng: vuốt xoay, chụm hai ngón để phóng to/thu nhỏ</div>
+  <div id="help">WASD / mũi tên: điều khiển · Space / Shift: lên / xuống (drone) · Voi: U uống nước, Space phun nước · Thanh Vân Hiệp: Space nhảy, giữ Space để lướt · Nhện khổng lồ: Space / Shift nâng, hạ thân, G giậm chân · O bật/tắt đèn rọi · Kéo chuột: xoay camera · Cuộn: zoom · Cảm ứng: vuốt xoay, chụm hai ngón để phóng to/thu nhỏ</div>
 </div>
 <div id="pip" class="closed"><div id="pipbar"><span id="pipl"></span><button id="pipsz" title="Đổi cỡ">⤢</button><button id="piptog" title="Mở/đóng camera (phím C)">▸</button></div><div id="screen"></div></div>
 <div id="cap"></div>
 <div id="chat"><input id="chin" placeholder="Nói chuyện với robot người… (Enter)" autocomplete="off"><button id="chmic" title="Nói bằng micro">🎤</button><button id="chsend">Gửi</button></div>
 <div id="tui">
   <div id="tdev"><button data-v="rover" class="on" title="Robot bánh xe">🚙</button><button data-v="dog" title="Chó robot">🐕</button><button data-v="elephant" title="Voi con">🐘</button><button data-v="boat" title="Thuyền">⛵</button><button data-v="drone" title="Flycam">🛸</button><button data-v="human" title="Robot người">🤖</button><button data-v="spider" title="Robot nhện">🕷</button><button data-v="hero" title="Thanh Vân Hiệp">🦸</button><button data-v="mega" title="Nhện khổng lồ" style="background-image:linear-gradient(#0f8b8d,#0f8b8d);background-size:100% 4px;background-repeat:no-repeat;background-position:bottom">🕸</button></div>
-  <div id="ttools"><button id="t-menu" title="Menu">☰</button><button id="t-chat" title="Nói chuyện">💬</button><button id="t-cam" title="Camera điện thoại">📷</button><button id="t-reset" title="Đặt lại góc nhìn">🎯</button></div>
+  <div id="ttools"><button id="t-menu" title="Menu">☰</button><button id="t-chat" title="Nói chuyện">💬</button><button id="t-cam" title="Camera điện thoại">📷</button><button id="t-reset" title="Đặt lại góc nhìn">🎯</button><button id="t-spot" title="Bật/tắt đèn rọi">💡</button></div>
   <div id="tjoy"><div id="tknob"></div></div>
   <div id="tzoom"><button id="z-out" title="Thu nhỏ">−</button><button id="z-in" title="Phóng to">+</button></div>
   <div id="tbtn">
@@ -607,7 +609,7 @@ addCam('human',HJ.neck,0,.15,.135,-.05,60);
 // ---- Robot nhện 6 chân: 18 servo (mỗi chân 3 khớp: xoay hông, đùi, cẳng), dáng đi kiềng ba chân ----
 const SPL1=.16, SPL2=.30, SPH=.2, spi=new T.Group(), SPJ=[];
 {
-  const blk=new T.MeshLambertMaterial({color:0x1b1d21}), plate=new T.MeshLambertMaterial({color:0x101114}), metal=new T.MeshLambertMaterial({color:0x9aa0a8});
+  const blk=new T.MeshLambertMaterial({color:0x3a3f47}), plate=new T.MeshLambertMaterial({color:0x2b2f36}), metal=new T.MeshLambertMaterial({color:0x9aa0a8});
   const M=(g,m,x,y,z,par)=>{ const o=new T.Mesh(g,m); o.position.set(x,y,z); (par||spi).add(o); return o; };
   M(new T.CylinderGeometry(.26,.26,.015,6),plate,0,.03,0).rotation.y=Math.PI/6;
   M(new T.CylinderGeometry(.24,.24,.015,6),plate,0,-.035,0).rotation.y=Math.PI/6;
@@ -982,6 +984,7 @@ function faceUpdate(dt){
 function doAct(n){
   if (n==='drink'||n==='spray') return eleAct(n);
   if (n==='stomp') return megaStomp();
+  if (n==='light') return setSpot(!spotOn);
   if (n==='hello') n='wave';
   if (cur!=='human') sel('human');
   audioStart();
@@ -1398,7 +1401,7 @@ function loop(){
   cam.position.y = Math.max(cam.position.y, H(cam.position.x,cam.position.z)+.5, .5);
   if (megaShake>.004) cam.position.y+=Math.sin(time*55)*megaShake;
   cam.lookAt(tgt);
-  updateFish(dt,time); updateStream(dt); audioUpdate(); gfxUpdate(dt); GU.uTime.value=time; GU.uW.value=.25+(+$('wind').value)*.06;
+  updateFish(dt,time); updateStream(dt); audioUpdate(); gfxUpdate(dt); spotUpdate(dt); GU.uTime.value=time; GU.uW.value=.25+(+$('wind').value)*.06;
   sky.position.copy(cam.position); sunSpr.position.copy(cam.position).addScaledVector(sunDir,600);
   renderer.shadowMap.needsUpdate = GF>0; renderer.setScissorTest(true);
   const pipOpen=!$('pip').classList.contains('closed');
@@ -1479,7 +1482,7 @@ const MIST=[];
 function setGfx(l){
   GF=l; try { localStorage.setItem('gfx',l); } catch(e){}
   renderer.setPixelRatio(l===0?1:Math.min(devicePixelRatio,l===1?1.5:2)); renderer.setSize(innerWidth,innerHeight);
-  renderer.shadowMap.enabled=l>0; sun.castShadow=l>0; sun.shadow.mapSize.set(l>1?2048:1024,l>1?2048:1024);
+  renderer.shadowMap.enabled=l>0; sun.castShadow=l>0; spotL.castShadow=l>0; sun.shadow.mapSize.set(l>1?2048:1024,l>1?2048:1024);
   if (sun.shadow.map){ sun.shadow.map.dispose(); sun.shadow.map=null; }
   renderer.toneMapping=l>0?T.ACESFilmicToneMapping:T.NoToneMapping; renderer.toneMappingExposure=+$('exp').value;
   $('b-gfx').textContent='Đồ họa: '+GFXN[l];
@@ -1492,6 +1495,28 @@ function gfxUpdate(dt){
 $('b-gfx').onclick=e=>{ setGfx((GF+1)%3); e.target.blur(); };
 $('exp').addEventListener('input',()=>{ $('ev').textContent=$('exp').value; renderer.toneMappingExposure=+$('exp').value; });
 $('exp').addEventListener('pointerup',e=>e.target.blur());
+// ---- Đèn rọi có đổ bóng: đi theo nhân vật đang chọn; khi lái nhện khổng lồ thì đèn gắn dưới đầu nhện, rọi xuống đất phía trước ----
+const spotL=new T.SpotLight(0xfff0cf,1.8,34,.36,.55,.6), spotP=new T.Vector3(), spotT=new T.Vector3(); let spotOn=true, spotK=1.8, spotInit=false;
+spotL.castShadow=true; spotL.shadow.mapSize.set(1024,1024); spotL.shadow.camera.near=.8; spotL.shadow.camera.far=36; spotL.shadow.bias=-.0006; spotL.shadow.normalBias=.03; scene.add(spotL,spotL.target);
+const lampM=new T.MeshBasicMaterial({color:0xfff3d0});
+for (const s of [1,-1]){ const h=new T.Mesh(new T.CylinderGeometry(.13,.17,.24,12),new T.MeshLambertMaterial({color:0x15181c})); h.position.set(s*.34,-.52,1.75); h.rotation.x=-.85; mega.add(h);
+  const d=new T.Mesh(new T.CircleGeometry(.15,16),lampM); d.rotation.x=Math.PI/2; d.position.y=-.125; h.add(d); }
+try { const v=JSON.parse(localStorage.getItem('den')||'null'); if (v){ spotOn=!!v.on; spotK=Math.max(0,Math.min(3,+v.k||0)); } } catch(e){}
+function setSpot(on,k){ spotOn=on; if (k!==undefined) spotK=k; spotL.visible=on; lampM.color.setHex(on?0xfff3d0:0x4a4a44);
+  $('b-spot').classList.toggle('on',on); $('b-spot').textContent='💡 Đèn rọi (O): '+(on?'BẬT':'TẮT'); $('spk').value=spotK; $('spv').textContent=spotK.toFixed(1); $('t-spot').style.opacity=on?1:.5;
+  try { localStorage.setItem('den',JSON.stringify({on:spotOn,k:spotK})); } catch(e){} }
+function spotUpdate(dt){
+  if (!spotOn) return; const A=V[cur], q=A.g.position, k=spotInit?Math.min(1,6*dt):1; spotInit=true; let px,py,pz,tx,ty,tz;
+  if (cur==='mega'){ const s=Math.sin(A.yaw), c=Math.cos(A.yaw); px=q.x+s*2.3; py=q.y-.55; pz=q.z+c*2.3; tx=q.x+s*7.5; tz=q.z+c*7.5; ty=H(tx,tz); spotL.angle=.62; spotL.intensity=spotK*1.5; }
+  else { const a=Math.atan2(cam.position.x-q.x,cam.position.z-q.z)+.65; px=q.x+Math.sin(a)*6.5; pz=q.z+Math.cos(a)*6.5; py=Math.max(q.y+5,H(px,pz)+3.5); tx=q.x; ty=q.y; tz=q.z; spotL.angle=cur==='boat'||cur==='elephant'?.42:.34; spotL.intensity=spotK; }
+  if (Math.hypot(px-spotP.x,pz-spotP.z)>25){ spotP.set(px,py,pz); spotT.set(tx,ty,tz); }
+  spotP.x+=(px-spotP.x)*k; spotP.y+=(py-spotP.y)*k; spotP.z+=(pz-spotP.z)*k; spotT.x+=(tx-spotT.x)*k; spotT.y+=(ty-spotT.y)*k; spotT.z+=(tz-spotT.z)*k;
+  spotL.position.copy(spotP); spotL.target.position.copy(spotT);
+}
+$('b-spot').onclick=e=>{ setSpot(!spotOn); e.target.blur(); }; $('t-spot').onclick=()=>setSpot(!spotOn);
+$('spk').addEventListener('input',()=>setSpot(true,+$('spk').value)); $('spk').addEventListener('pointerup',e=>e.target.blur());
+addEventListener('keydown',e=>{ if (e.target&&e.target.tagName==='INPUT'&&e.target.type!=='range') return; if ((e.key==='o'||e.key==='O')&&!e.repeat) setSpot(!spotOn); });
+setSpot(spotOn);
 setGfx(GF);
 loop();
 </script>
@@ -1525,7 +1550,7 @@ body.live #cap{display:none}
 <div id="lv" aria-live="polite">
   <div class="bx">
     <h2>🎮 Bạn điều khiển robot!</h2>
-    <div class="cm"><span><b>nhảy</b></span><span><b>lộn</b></span><span><b>vẫy</b></span><span><b>thái cực</b></span><span><b>sủa</b></span><span><b>tiến</b> · <b>lùi</b> · <b>trái</b> · <b>phải</b></span><span><b>bay lên</b></span><span><b>gió to</b></span><span><b>uống</b> · <b>phun</b> (voi)</span><span><b>nhện</b></span><span><b>hiệp</b> · <b>lướt</b></span><span><b>khổng lồ</b> · <b>giậm</b></span><span><b>1</b>–<b>9</b> đổi nhân vật</span></div>
+    <div class="cm"><span><b>nhảy</b></span><span><b>lộn</b></span><span><b>vẫy</b></span><span><b>thái cực</b></span><span><b>sủa</b></span><span><b>tiến</b> · <b>lùi</b> · <b>trái</b> · <b>phải</b></span><span><b>bay lên</b></span><span><b>gió to</b></span><span><b>bật đèn</b> · <b>tắt đèn</b></span><span><b>uống</b> · <b>phun</b> (voi)</span><span><b>nhện</b></span><span><b>hiệp</b> · <b>lướt</b></span><span><b>khổng lồ</b> · <b>giậm</b></span><span><b>1</b>–<b>9</b> đổi nhân vật</span></div>
     <div class="sm">Gõ vào bình luận là robot làm ngay. Tặng quà: robot nhào lộn và gọi tên bạn.</div>
   </div>
   <div class="bx" id="lv-say" style="display:none"><b>🤖 Robot nói</b><span id="lv-saytxt"></span></div>
@@ -1561,6 +1586,8 @@ const CMDS=[
  [['uong nuoc','uong','khat'],'voi uống nước',()=>{ eleAct('drink'); return 3800; }],
  [['phun nuoc','phun','tam'],'voi phun nước',()=>{ eleAct('spray'); return 4300; }],
  [['6','con voi','voi con','elephant'],'voi con',()=>{ sel('elephant'); return 600; }],
+ [['bat den','den sang'],'bật đèn',()=>{ setSpot(true); return 500; }],
+ [['tat den'],'tắt đèn',()=>{ setSpot(false); return 500; }],
  [['giam chan','giam'],'nhện khổng lồ giậm chân',()=>{ megaStomp(); return 2000; }],
  [['9','khong lo','nhen to'],'nhện khổng lồ',()=>{ sel('mega'); return hold(['w'],3500); }],
  [['7','nhen','spider'],'robot nhện',()=>{ sel('spider'); return hold(['w'],2500); }],
